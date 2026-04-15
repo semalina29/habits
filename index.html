@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Привычки собственника — Бизнес-школа Сергея Жданова</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C0392B;
+    --red-bright: #E74C3C;
+    --red-dim: rgba(192,57,43,0.12);
+    --bg: #0D0D0D;
+    --bg2: #131313;
+    --bg3: #181818;
+    --bg4: #202020;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.14);
+    --text: #F0F0F0;
+    --text-dim: #888;
+    --text-muted: #444;
+    --yellow: #F39C12;
+    --yellow-dim: rgba(243,156,18,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Raleway', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* grain texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* HEADER */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+  }
+  .header-logo span { color: var(--red); }
+  .header-counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .counter-badge {
+    background: var(--red-dim);
+    border: 1px solid var(--red);
+    color: var(--red-bright);
+    padding: 4px 10px;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 700;
+    min-width: 32px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  /* HERO */
+  .hero {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 70px 40px 50px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--red-dim), transparent);
+    max-width: 80px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.0;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--red-bright);
+    position: relative;
+  }
+  .hero-sub {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(16px, 2.5vw, 22px);
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    margin-bottom: 32px;
+    line-height: 1.4;
+  }
+  .hero-intro {
+    background: var(--bg3);
+    border-left: 3px solid var(--red);
+    padding: 20px 24px;
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.8;
+    border-radius: 0 3px 3px 0;
+  }
+  .hero-intro strong { color: var(--text); }
+
+  /* PROGRESS STRIP */
+  .progress-strip {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 40px 32px;
+    position: relative;
+    z-index: 1;
+  }
+  .progress-track {
+    height: 2px;
+    background: var(--bg4);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--red), var(--red-bright));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* CHECKLIST */
+  .checklist {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .habit-item {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    user-select: none;
+    overflow: hidden;
+    position: relative;
+  }
+  .habit-item:hover {
+    border-color: var(--border-hover);
+    background: var(--bg3);
+    transform: translateX(3px);
+  }
+  .habit-item.checked {
+    border-color: rgba(192,57,43,0.45);
+    background: var(--bg3);
+  }
+  .habit-item.checked::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--red);
+  }
+
+  .habit-inner {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 20px 24px;
+  }
+
+  .habit-check {
+    width: 26px;
+    height: 26px;
+    border: 2px solid var(--text-muted);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    background: transparent;
+  }
+  .habit-item.checked .habit-check {
+    background: var(--red);
+    border-color: var(--red);
+  }
+  .habit-check svg {
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.2s;
+  }
+  .habit-item.checked .habit-check svg {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .habit-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    padding-top: 5px;
+    min-width: 22px;
+  }
+  .habit-item.checked .habit-num { color: var(--red); }
+
+  .habit-content { flex: 1; }
+  .habit-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 5px;
+    line-height: 1.4;
+    transition: color 0.2s;
+  }
+  .habit-item.checked .habit-title { color: var(--red-bright); }
+  .habit-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    font-weight: 500;
+  }
+
+  /* SHOW RESULT BTN */
+  .show-result-wrap {
+    max-width: 820px;
+    margin: 32px auto 0;
+    padding: 0 40px 60px;
+    position: relative;
+    z-index: 1;
+  }
+  .show-result-btn {
+    width: 100%;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 20px 40px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .show-result-btn:hover {
+    background: var(--red-bright);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(192,57,43,0.3);
+  }
+  .show-result-btn:disabled {
+    background: var(--bg4);
+    color: var(--text-muted);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+  .btn-hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  /* RESULT BLOCK */
+  .result-block {
+    display: none;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+    position: relative;
+    z-index: 1;
+  }
+  .result-block.visible { display: block; }
+
+  .result-score-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--red);
+    border-radius: 4px;
+    padding: 36px;
+    margin-bottom: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-score-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at top, rgba(192,57,43,0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .result-score-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+  .result-score-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 96px;
+    line-height: 1;
+    color: var(--red-bright);
+    margin-bottom: 4px;
+  }
+  .result-score-of {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .result-score-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .result-score-title span { color: var(--red-bright); }
+
+  /* CHECKED LIST IN RESULT */
+  .result-checked-list {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .result-checked-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+  .result-checked-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+  .result-checked-item:last-child { border-bottom: none; }
+  .result-checked-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+
+  /* MASTERCLASS CTA */
+  .masterclass-block {
+    background: var(--bg3);
+    border: 1px solid rgba(192,57,43,0.35);
+    border-radius: 4px;
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .masterclass-block::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--red), var(--red-bright), transparent);
+  }
+  .masterclass-quote {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(22px, 3vw, 30px);
+    letter-spacing: 1px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+  .masterclass-quote span { color: var(--red-bright); }
+  .masterclass-text {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.85;
+    margin-bottom: 28px;
+    font-weight: 500;
+  }
+  .masterclass-text strong { color: var(--text); }
+  .masterclass-price {
+    display: inline-block;
+    background: var(--red-dim);
+    border: 1px solid var(--red);
+    border-radius: 3px;
+    padding: 6px 16px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+    color: var(--red-bright);
+    margin-bottom: 20px;
+  }
+  .masterclass-cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    border-radius: 3px;
+    padding: 20px 40px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+  .masterclass-cta-btn:hover {
+    background: var(--red-bright);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(192,57,43,0.35);
+  }
+  .masterclass-urgency {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .habit-item {
+    animation: fadeInUp 0.4s ease both;
+  }
+  .result-block.visible > * {
+    animation: fadeInUp 0.5s ease both;
+  }
+  .result-block.visible > *:nth-child(2) { animation-delay: 0.1s; }
+  .result-block.visible > *:nth-child(3) { animation-delay: 0.2s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .header { padding: 0 20px; }
+    .hero { padding: 50px 20px 36px; }
+    .progress-strip { padding: 0 20px 24px; }
+    .checklist { padding: 0 20px; }
+    .show-result-wrap { padding: 0 20px 50px; }
+    .result-block { padding: 0 20px 60px; }
+    .habit-inner { padding: 16px 18px; gap: 14px; }
+    .result-score-card { padding: 28px 20px; }
+    .masterclass-block { padding: 28px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-logo">БИЗНЕС-ШКОЛА <span>СЕРГЕЯ ЖДАНОВА</span></div>
+  <div class="header-counter">
+    Узнал себя:
+    <div class="counter-badge" id="counterBadge">0</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Бизнес-школа Сергея Жданова</div>
+  <h1>ПРИВЫЧКИ СОБСТВЕННИКА,<br>КОТОРЫЕ <em>СЛИВАЮТ ПРИБЫЛЬ</em></h1>
+  <div class="hero-sub">Ставь галочку, если узнал себя — в конце я расскажу, как это исправить</div>
+  <div class="hero-intro">
+    Мой финансовый директор поднял мой бизнес не только за счёт найденных потерь, но и за счёт того, что вовремя заметила мои бизнес-привычки, которые <strong>разрушали всё, что могло расти</strong>. И вот о чём шла речь:
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-strip">
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+</div>
+
+<!-- CHECKLIST -->
+<div class="checklist" id="checklist">
+
+  <div class="habit-item" onclick="toggleHabit(this, 1)" style="animation-delay:0.05s">
+    <div class="habit-inner">
+      <div class="habit-check">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="habit-num">01</div>
+      <div class="habit-content">
+        <div class="habit-title">Я не разделяю деньги бизнеса и личные</div>
+        <div class="habit-desc">Карта одна, счёт один. «Взял из кассы» — обычное дело. В итоге непонятно: бизнес прибыльный или я просто проедаю оборот.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="habit-item" onclick="toggleHabit(this, 2)" style="animation-delay:0.1s">
+    <div class="habit-inner">
+      <div class="habit-check">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="habit-num">02</div>
+      <div class="habit-content">
+        <div class="habit-title">Я вывожу деньги, когда они есть на счёте</div>
+        <div class="habit-desc">Есть деньги — значит, можно взять. Но деньги на счёте ≠ прибыль. Часть из них — чужие: авансы, налоги, зарплаты. Кассовый разрыв всегда приходит неожиданно.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="habit-item" onclick="toggleHabit(this, 3)" style="animation-delay:0.15s">
+    <div class="habit-inner">
+      <div class="habit-check">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="habit-num">03</div>
+      <div class="habit-content">
+        <div class="habit-title">У меня нет резервного фонда</div>
+        <div class="habit-desc">Если завтра упадёт выручка или придёт крупный штраф — платить нечем. Работаю без подушки, надеюсь, что пронесёт.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="habit-item" onclick="toggleHabit(this, 4)" style="animation-delay:0.2s">
+    <div class="habit-inner">
+      <div class="habit-check">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="habit-num">04</div>
+      <div class="habit-content">
+        <div class="habit-title">Я не знаю реальную прибыль своего бизнеса</div>
+        <div class="habit-desc">Выручку примерно знаю. Но сколько реально остаётся после всех расходов — не считал или считал давно.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="habit-item" onclick="toggleHabit(this, 5)" style="animation-delay:0.25s">
+    <div class="habit-inner">
+      <div class="habit-check">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="habit-num">05</div>
+      <div class="habit-content">
+        <div class="habit-title">Скидки даю на ощущение — без расчёта</div>
+        <div class="habit-desc">Клиент попросил — дал скидку. Менеджер договорился — скидка. Никто не считает, что скидка в 10% может съедать 50% маржи.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="habit-item" onclick="toggleHabit(this, 6)" style="animation-delay:0.3s">
+    <div class="habit-inner">
+      <div class="habit-check">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="habit-num">06</div>
+      <div class="habit-content">
+        <div class="habit-title">Я не планирую финансы — живу от месяца к месяцу</div>
+        <div class="habit-desc">Нет бюджета, нет прогноза. Каждый месяц — сюрприз: то густо, то пусто. Работаю в режиме тушения пожаров.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="habit-item" onclick="toggleHabit(this, 7)" style="animation-delay:0.35s">
+    <div class="habit-inner">
+      <div class="habit-check">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="habit-num">07</div>
+      <div class="habit-content">
+        <div class="habit-title">Налоги плачу по факту — думаю о них в последний момент</div>
+        <div class="habit-desc">Деньги потрачены, а налог уже висит. Либо плачу пени, либо залезаю в долг, либо тихо паникую в конце квартала.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="habit-item" onclick="toggleHabit(this, 8)" style="animation-delay:0.4s">
+    <div class="habit-inner">
+      <div class="habit-check">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="habit-num">08</div>
+      <div class="habit-content">
+        <div class="habit-title">Держу лишние запасы на складе</div>
+        <div class="habit-desc">Закупаю «про запас» — кажется, так надёжнее. Но склад — это замороженные деньги, которые не работают и обесцениваются.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="habit-item" onclick="toggleHabit(this, 9)" style="animation-delay:0.45s">
+    <div class="habit-inner">
+      <div class="habit-check">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="habit-num">09</div>
+      <div class="habit-content">
+        <div class="habit-title">Держу в команде людей, которые не дают результат</div>
+        <div class="habit-desc">Жалко увольнять, уже давно работает, хороший человек. Но бизнес платит зарплату — а отдачи нет. Это не семья, это расходная статья.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="habit-item" onclick="toggleHabit(this, 10)" style="animation-delay:0.5s">
+    <div class="habit-inner">
+      <div class="habit-check">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="habit-num">10</div>
+      <div class="habit-content">
+        <div class="habit-title">У меня нет чётких KPI для сотрудников</div>
+        <div class="habit-desc">Плачу за присутствие, а не за результат. Кто работает хорошо, а кто создаёт видимость — честно говоря, не всегда понятно.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="habit-item" onclick="toggleHabit(this, 11)" style="animation-delay:0.55s">
+    <div class="habit-inner">
+      <div class="habit-check">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="habit-num">11</div>
+      <div class="habit-content">
+        <div class="habit-title">Я не веду управленческий учёт — только налоговый</div>
+        <div class="habit-desc">Бухгалтер сдаёт отчёты в налоговую. Но что реально происходит с деньгами в бизнесе — отдельной картины нет. Решения принимаю на ощущениях.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="habit-item" onclick="toggleHabit(this, 12)" style="animation-delay:0.6s">
+    <div class="habit-inner">
+      <div class="habit-check">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="habit-num">12</div>
+      <div class="habit-content">
+        <div class="habit-title">Я не контролирую дебиторку — жду, когда заплатят</div>
+        <div class="habit-desc">Отгрузил, оказал услугу — и забыл. Деньги придут когда-нибудь. Тем временем клиенты пользуются моим продуктом за мой счёт.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SHOW RESULT BTN -->
+<div class="show-result-wrap">
+  <button class="show-result-btn" id="showResultBtn" onclick="showResult()">
+    Узнать, что с этим делать
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+  </button>
+  <div class="btn-hint" id="btnHint">Отметь хотя бы одну привычку, чтобы продолжить</div>
+</div>
+
+<!-- RESULT BLOCK -->
+<div class="result-block" id="resultBlock">
+
+  <div class="result-score-card">
+    <div class="result-score-label">Твой результат</div>
+    <div class="result-score-num" id="scoreNum">0</div>
+    <div class="result-score-of" id="scoreOf">из 12 привычек</div>
+    <div class="result-score-title" id="scoreTitle"></div>
+  </div>
+
+  <div class="result-checked-list" id="checkedList"></div>
+
+  <div class="masterclass-block">
+    <div class="masterclass-quote">
+      Избавиться от всего сразу — сложно.<br>
+      <span>Но давай честно.</span>
+    </div>
+    <div class="masterclass-text">
+      Все эти привычки — это верхушка айсберга, которая не играет критичной роли прямо сейчас. А вот тот факт, что в твоём бизнесе финансовый бардак и деньги сливаются в никуда — <strong>вот это проблема</strong>.
+      <br><br>
+      Чтобы избавиться от вредных привычек, нужно понять урон, который они наносят. И в этом тебе поможет мастер-класс от моего финансового директора. В нём ты получишь все шаблоны и таблицы, по которым мы работаем сами. Узнаешь все правила ведения финучёта и самые скользкие точки, где ты уже потерял кучу денег.
+    </div>
+    <div class="masterclass-urgency" style="font-size:20px;line-height:1.7;color:#ede5d8;font-style:normal;margin-top:8px;">Возвращайся в бот, и я расскажу тебе, как всё это исправить</div>
+  </div>
+
+</div>
+
+<script>
+  const checked = new Set();
+  const total = 12;
+
+  const titles = [
+    { min: 0,  max: 0,  text: 'Ты либо идеален — либо не был честен с собой' },
+    { min: 1,  max: 3,  text: 'Несколько точек утечки. <span>Уже есть, что чинить</span>' },
+    { min: 4,  max: 6,  text: 'Половина списка. <span>Деньги уходят системно</span>' },
+    { min: 7,  max: 9,  text: 'Серьёзно. <span>Бизнес работает против тебя</span>' },
+    { min: 10, max: 12, text: '<span>Финансовый бардак</span> — это твоя норма прямо сейчас' },
+  ];
+
+  const habitTitles = [
+    'Смешиваю личные деньги и деньги бизнеса',
+    'Вывожу деньги, когда они есть на счёте',
+    'Нет резервного фонда',
+    'Не знаю реальную прибыль бизнеса',
+    'Скидки — на ощущение, без расчёта',
+    'Не планирую финансы, живу от месяца к месяцу',
+    'Налоги — в последний момент',
+    'Держу лишние запасы на складе',
+    'Держу неэффективных людей в команде',
+    'Нет чётких KPI для сотрудников',
+    'Не веду управленческий учёт',
+    'Не контролирую дебиторку',
+  ];
+
+  function toggleHabit(el, num) {
+    if (el.classList.contains('checked')) {
+      el.classList.remove('checked');
+      checked.delete(num);
+    } else {
+      el.classList.add('checked');
+      checked.add(num);
+    }
+    updateUI();
+  }
+
+  function updateUI() {
+    const count = checked.size;
+    document.getElementById('counterBadge').textContent = count;
+    document.getElementById('progressFill').style.width = (count / total * 100) + '%';
+
+    const btn = document.getElementById('showResultBtn');
+    const hint = document.getElementById('btnHint');
+    if (count > 0) {
+      btn.disabled = false;
+      hint.style.display = 'none';
+    } else {
+      btn.disabled = true;
+      hint.style.display = 'block';
+    }
+  }
+
+  function showResult() {
+    const count = checked.size;
+    document.getElementById('scoreNum').textContent = count;
+
+    // title
+    const t = titles.find(t => count >= t.min && count <= t.max);
+    document.getElementById('scoreTitle').innerHTML = t ? t.text : '';
+
+    // checked list
+    const listEl = document.getElementById('checkedList');
+    if (count === 0) {
+      listEl.style.display = 'none';
+    } else {
+      listEl.style.display = 'block';
+      let html = '<div class="result-checked-label">Что ты узнал в себе:</div>';
+      [...checked].sort((a,b) => a-b).forEach(n => {
+        html += `<div class="result-checked-item">
+          <div class="result-checked-dot"></div>
+          <div>${habitTitles[n-1]}</div>
+        </div>`;
+      });
+      listEl.innerHTML = html;
+    }
+
+    const rb = document.getElementById('resultBlock');
+    rb.classList.add('visible');
+    setTimeout(() => rb.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  }
+
+  // init
+  updateUI();
+</script>
+</body>
+</html>
